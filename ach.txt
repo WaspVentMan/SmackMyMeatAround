@@ -1,0 +1,10 @@
+          Extra Rare: 5    +5
+                Rare: 10   +5
+         Medium Rare: 20   +10
+              Medium: 35   +15
+         Medium Well: 50   +15
+           Well Done: 75   +25
+     Congratulations: 100  +25
+              Burned: 200  +100
+                 Ash: 500  +300
+Nothing Left To Cook: 1000 +500
