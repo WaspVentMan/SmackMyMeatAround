@@ -40,6 +40,8 @@ let meat = {
 let rebinding = false
 let rebind = ""
 
+let logoScrollTimeout = ""
+
 function checkKeys(){
     let keyKeys = Object.keys(key)
 
@@ -353,11 +355,10 @@ function start(){
 
 function end(){
     if (!meat.controls.leftChef.auto){
-        if (meat.endless){
-            uploadToLeaderboard(16496, meat.combo) // Endless Combo
-            uploadToLeaderboard(16497, meat.time) // Endless Cooking Time
-            uploadToLeaderboard(16498, meat.cook) // Endless Cooked %
-        } else if (meat.cook >= 10000){
+        uploadToLeaderboard(16496, meat.combo) // Endless Combo
+        uploadToLeaderboard(16497, meat.time) // Endless Cooking Time
+        uploadToLeaderboard(16498, meat.cook) // Endless Cooked %
+        if (meat.cook >= 10000){
             uploadToLeaderboard(16494, meat.time) // Cooking Time
             uploadToLeaderboard(16495, meat.combo) // Hits To Cook
         }
@@ -375,6 +376,64 @@ function end(){
             unlockMedal(94978, meat.cook >= 100000)
         } catch {}
     }
+
+    let rank = "Uncooked"
+
+    if (meat.cook >= 100000) {
+        rank = "There is nothing left to cook."
+    } else if (meat.cook >= 50000){
+        rank = "Ash"
+    } else if (meat.cook >= 20000){
+        rank = "Burned"
+    } else if (meat.cook >= 10000){
+        rank = "Congratulations"
+    } else if (meat.cook >= 7500){
+        rank = "Well Done"
+    } else if (meat.cook >= 5000){
+        rank = "Medium Well"
+    } else if (meat.cook >= 3500){
+        rank = "Medium"
+    } else if (meat.cook >= 2000){
+        rank = "Medium Rare"
+    } else if (meat.cook >= 1000){
+        rank = "Rare"
+    } else if (meat.cook >= 500){
+        rank = "Extra Rare"
+    }
+
+    document.querySelector(".logo").style.marginTop = "-167px"
+    document.querySelector(".gameEnd").innerHTML = renderStrings(
+        [
+            ``, ``,
+            `The meatball was cooked ${meat.cook/100}%`,
+            rank, ``,
+            `The Chefs were cooking for ${meat.time/1000}s`,
+            `They had a ${meat.combo} hit rally going`
+        ], "defaultAnti"
+    )
+
+    document.querySelector(`.leftInfoEnd`).innerHTML = renderStrings([
+        "     C: " + meat.controls.leftChef.hits[0],
+        "    WD: " + meat.controls.leftChef.hits[1],
+        "     M: " + meat.controls.leftChef.hits[2],
+        "     R: " + meat.controls.leftChef.hits[3],
+    ], "defaultAnti", "left")
+
+    document.querySelector(`.rightInfoEnd`).innerHTML = renderStrings([
+        meat.controls.rightChef.hits[0] + " :C     ",
+        meat.controls.rightChef.hits[1] + " :WD    ",
+        meat.controls.rightChef.hits[2] + " :M     ",
+        meat.controls.rightChef.hits[3] + " :R     ",
+    ], "defaultAnti", "right")
+
+    try {
+        clearInterval(logoScrollTimeout)
+    } catch {}
+
+    logoScrollTimeout = setTimeout(()=>{
+        document.querySelector(".logo").style.transition = "5s margin-top ease"
+        document.querySelector(".logo").style.marginTop = "0px"
+    }, 15000)
 
     document.querySelector(".titleScreen").style.display = "block"
     document.querySelector(".gameplayInfo").style.display = "none"

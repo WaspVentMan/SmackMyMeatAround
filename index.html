@@ -43,7 +43,12 @@
         <div style="position: absolute; width: 256px; height: 256px; right: 0px; z-index: 100;" onmousedown="swingManual('rightChef')"></div>
 
         <div class="titleScreen" style="width: 512px; height: 256px; position: absolute; z-index: 1000;">
-            <div style="width: 512px; height: 167px; background-image: url(img/logo.png);"></div>
+            <div style="width: 512px; height: 167px; overflow: hidden;">
+                <div class="logo" style="width: 512px; height: 167px; background-image: url(img/logo.png);"></div>
+                <div class="gameEnd" style="width: 512px; height: 167px;"></div>
+                <div class="leftInfoEnd" style="width: 512px; height: 103px; margin-top: -167px; padding-top: 64px;"></div>
+                <div class="rightInfoEnd" style="width: 512px; height: 103px; margin-top: -167px; padding-top: 64px;"></div>
+            </div>
             <div style="width: max-content; margin: auto; margin-top: 13px; display: flex;">
                 <div class="hoverClick" onmouseenter="this.style.backgroundImage = 'url(img/0ps.png)'; playSound(`audio/good.mp3`, 25)" onmouseleave="this.style.backgroundImage = 'url(img/0p.png)'" onclick="startGame(0, false); playSound(`audio/smack.mp3`)" style="width: 48px; height: 64px; background-image: url(img/0p.png);"></div>
                 <div class="hoverClick" onmouseenter="this.style.backgroundImage = 'url(img/1ps.png)'; playSound(`audio/good.mp3`, 25)" onmouseleave="this.style.backgroundImage = 'url(img/1p.png)'" onclick="startGame(1, false); playSound(`audio/smack.mp3`)" style="width: 48px; height: 64px; background-image: url(img/1p.png);"></div>
